@@ -1,0 +1,26 @@
+name: Build DynamicIsland
+on: workflow_dispatch
+
+jobs:
+  build:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build for Apple Silicon
+        run: |
+          xcodebuild -project DynamicIsland.xcodeproj -scheme DynamicIsland \
+            -configuration Debug -destination 'platform=macOS,arch=arm64' \
+            -derivedDataPath build -skipMacroValidation -skipPackagePluginValidation \
+            CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= \
+            PROVISIONING_PROFILE_SPECIFIER= ENABLE_HARDENED_RUNTIME=NO \
+            ENABLE_DEBUG_DYLIB=NO \
+            build
+
+      - name: Zip the app
+        run: ditto -c -k --keepParent build/Build/Products/Debug/DynamicIsland.app DynamicIsland.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DynamicIsland
+          path: DynamicIsland.zip
