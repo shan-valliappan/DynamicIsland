@@ -19,5 +19,6 @@
 import Foundation
 
 let productPage = URL(string: "https://github.com/niharnm/DynamicIsland")!
+let sponsorPage = productPage
 let originalSourcePage = URL(string: "https://github.com/Ebullioscopic/Atoll")!
 
